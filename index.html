@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/app.js" defer></script>
 </head>
-<body>
+<body class="page-tool">
 <a class="skip" href="#tool">Bỏ qua, tới công cụ</a>
 
 <header class="nav wrap">
@@ -22,143 +22,108 @@
     <span>CapCut → SRT</span>
   </a>
   <nav class="nav-links" aria-label="Điều hướng">
-    <a href="#huong-dan">Hướng dẫn</a>
-    <a href="#an-toan">Vì sao an toàn</a>
-    <a href="#hoi-dap">Hỏi đáp</a>
+    <a href="/hoi-dap#an-toan">Vì sao an toàn</a>
+    <a href="/hoi-dap#hoi-dap">Hỏi đáp</a>
   </nav>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <p class="eyebrow">Miễn phí · Không upload · Không tracking</p>
-    <h1>Lấy phụ đề CapCut ra file SRT, ngay trên máy bạn.</h1>
-    <p class="lead">Chọn file project của CapCut, nhận lại file <code>.srt</code> hoặc <code>.txt</code>. Mọi bước đều chạy trong trình duyệt, file của bạn không được gửi đi đâu cả.</p>
-  </section>
+<main class="app wrap">
 
-  <section id="tool" class="wrap" aria-label="Công cụ xuất phụ đề">
-    <div class="tool">
-
-      <!-- Trạng thái 1: chưa có file -->
-      <div class="state" data-state="empty">
-        <label class="drop" id="drop" for="file">
-          <svg class="drop-icon" viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M16 6h22l14 14v36a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#F5F5F2" stroke="#181818" stroke-width="3.5" stroke-linejoin="round"/>
-            <path d="M38 6v14h14" fill="#D4FF3A" stroke="#181818" stroke-width="3.5" stroke-linejoin="round"/>
-            <path d="M22 36h20M22 44h14" stroke="#181818" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>
-          <span class="drop-title">Kéo thả file project vào đây</span>
-          <span class="btn btn-primary" aria-hidden="true">Chọn file project</span>
-          <span class="drop-hint"><code>draft_content.json</code> trên Windows · <code>draft_info.json</code> trên macOS</span>
-        </label>
-        <input id="file" class="sr-only" type="file" accept=".json,.tmp,application/json">
-      </div>
-
-      <!-- Trạng thái 2: đã đọc được phụ đề -->
-      <div class="state" data-state="ready" hidden>
-        <div class="result-head">
-          <div>
-            <p class="eyebrow eyebrow-muted" id="file-name">draft_content.json</p>
-            <p class="result-stats" id="stats">0 dòng phụ đề</p>
-          </div>
-          <button class="btn btn-ghost" type="button" data-action="reset">Chọn file khác</button>
-        </div>
-
-        <div class="controls">
-          <div class="seg" role="radiogroup" aria-label="Định dạng xuất">
-            <button type="button" role="radio" aria-checked="true" data-format="srt">SRT</button>
-            <button type="button" role="radio" aria-checked="false" data-format="txt">TXT</button>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="upper">
-            <span class="switch-track" aria-hidden="true"></span>
-            <span>IN HOA</span>
-          </label>
-        </div>
-
-        <pre class="preview" id="preview" tabindex="0" aria-label="Xem trước nội dung xuất"></pre>
-        <p class="preview-note" id="format-note">SRT có mốc thời gian, dùng để gắn phụ đề vào video hoặc YouTube.</p>
-
-        <div class="actions">
-          <button class="btn btn-primary" type="button" data-action="download">Tải file .srt</button>
-          <button class="btn btn-outline" type="button" data-action="copy">Copy nội dung</button>
-        </div>
-      </div>
-
-      <!-- Trạng thái 3: lỗi -->
-      <div class="state" data-state="error" hidden>
-        <div class="error" role="alert">
-          <p class="error-title" id="error-title">Không đọc được file</p>
-          <p class="error-body" id="error-body"></p>
-        </div>
-        <button class="btn btn-outline" type="button" data-action="reset">Thử file khác</button>
-      </div>
-
-      <p class="sr-only" aria-live="polite" id="live"></p>
-    </div>
-  </section>
-
-  <section id="huong-dan" class="wrap section">
-    <p class="eyebrow">Hướng dẫn · 3 bước</p>
-    <h2>Tìm file project ở đâu?</h2>
+  <!-- Cột trái: tiêu đề + cách lấy file -->
+  <section class="guide" aria-labelledby="title">
+    <p class="eyebrow">Miễn phí · Không upload · Không tracking · Chạy offline</p>
+    <h1 id="title">Phụ đề CapCut ra file SRT, ngay trên máy bạn.</h1>
 
     <div class="tabs" role="tablist" aria-label="Hệ điều hành">
-      <button type="button" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="true">Windows</button>
-      <button type="button" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="false" tabindex="-1">macOS</button>
+      <button type="button" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true">macOS</button>
+      <button type="button" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1">Windows</button>
     </div>
 
-    <div class="panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win">
+    <div class="panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac">
       <ol class="steps">
-        <li><span class="step-n">01</span><div><h3>Tạo phụ đề và lưu project</h3><p>Trong CapCut, vào <strong>Text → Auto captions</strong> để tạo phụ đề, sửa nếu cần, rồi bấm <kbd>Ctrl</kbd>+<kbd>S</kbd>. CapCut chỉ ghi phụ đề vào file khi bạn lưu.</p></div></li>
-        <li><span class="step-n">02</span><div><h3>Mở thư mục project</h3><p>Mở File Explorer, dán đường dẫn này vào thanh địa chỉ rồi bấm Enter:</p>
-          <div class="path"><code id="path-win">%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft</code><button class="btn btn-small" type="button" data-copy="path-win">Copy</button></div></div></li>
-        <li><span class="step-n">03</span><div><h3>Chọn file</h3><p>Mở thư mục trùng tên project, chọn <code>draft_content.json</code> và kéo vào ô ở trên.</p></div></li>
+        <li class="step-main"><span class="step-n">01</span><div>
+          <div class="path"><code id="path-mac">~/Movies/CapCut/User Data/Projects/com.lveditor.draft</code></div>
+          <button class="btn btn-primary" type="button" data-pick="path-mac">Copy đường dẫn &amp; chọn file</button>
+        </div></li>
+        <li><span class="step-n">02</span><p>Trong hộp chọn file, bấm <kbd>⌘</kbd><kbd>⇧</kbd><kbd>G</kbd> → <kbd>⌘</kbd><kbd>V</kbd> → <kbd>Enter</kbd>.</p></li>
+        <li><span class="step-n">03</span><p>Mở thư mục trùng tên project, chọn <code>draft_info.json</code>.</p></li>
       </ol>
     </div>
 
-    <div class="panel" role="tabpanel" id="panel-mac" aria-labelledby="tab-mac" hidden>
+    <div class="panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" hidden>
       <ol class="steps">
-        <li><span class="step-n">01</span><div><h3>Tạo phụ đề và lưu project</h3><p>Trong CapCut, vào <strong>Text → Auto captions</strong> để tạo phụ đề, sửa nếu cần, rồi bấm <kbd>⌘</kbd>+<kbd>S</kbd>. CapCut chỉ ghi phụ đề vào file khi bạn lưu.</p></div></li>
-        <li><span class="step-n">02</span><div><h3>Mở thư mục project</h3><p>Trong Finder, bấm <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>G</kbd>, dán đường dẫn này rồi bấm Enter:</p>
-          <div class="path"><code id="path-mac">~/Movies/CapCut/User Data/Projects/com.lveditor.draft</code><button class="btn btn-small" type="button" data-copy="path-mac">Copy</button></div></div></li>
-        <li><span class="step-n">03</span><div><h3>Chọn file</h3><p>Mở thư mục trùng tên project, chọn <code>draft_info.json</code> và kéo vào ô ở trên.</p></div></li>
+        <li class="step-main"><span class="step-n">01</span><div>
+          <div class="path"><code id="path-win">%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft</code></div>
+          <button class="btn btn-primary" type="button" data-pick="path-win">Copy đường dẫn &amp; chọn file</button>
+        </div></li>
+        <li><span class="step-n">02</span><p>Trong hộp chọn file, bấm <kbd>Ctrl</kbd><kbd>V</kbd> vào ô tên file → <kbd>Enter</kbd>.</p></li>
+        <li><span class="step-n">03</span><p>Mở thư mục trùng tên project, chọn <code>draft_content.json</code>.</p></li>
       </ol>
     </div>
+
+    <p class="guide-note">Chưa thấy phụ đề? Tạo <strong>Text → Auto captions</strong> rồi lưu project (<kbd>⌘</kbd><kbd>S</kbd> hoặc <kbd>Ctrl</kbd><kbd>S</kbd>) trước khi chọn file.</p>
   </section>
 
-  <section id="an-toan" class="dark">
-    <div class="wrap section">
-      <p class="eyebrow eyebrow-dark">Vì sao an toàn</p>
-      <h2><span class="big-num">0 byte</span> file của bạn được gửi đi.</h2>
-      <div class="cards">
-        <article class="card"><h3>Không upload</h3><p>File được đọc bằng JavaScript ngay trong trình duyệt. Không có server nào nhận file của bạn.</p></article>
-        <article class="card"><h3>Không tracking</h3><p>Không analytics, không pixel quảng cáo, không cookie. Chữ cũng được tải từ chính trang này.</p></article>
-        <article class="card"><h3>Chạy cả khi offline</h3><p>Mở trang xong, bạn có thể ngắt mạng rồi mới chọn file. Công cụ vẫn chạy bình thường.</p></article>
+  <!-- Cột phải: công cụ -->
+  <section id="tool" class="tool" aria-label="Công cụ xuất phụ đề">
+
+    <!-- Trạng thái 1: chưa có file -->
+    <div class="state" data-state="empty">
+      <label class="drop" id="drop" for="file">
+        <svg class="drop-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M16 6h22l14 14v36a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#F5F5F2" stroke="#181818" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M38 6v14h14" fill="#D4FF3A" stroke="#181818" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M22 36h20M22 44h14" stroke="#181818" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="drop-title">Kéo thả file project vào đây</span>
+        <span class="btn btn-outline" aria-hidden="true">Chọn file project</span>
+        <span class="drop-hint"><code>draft_info.json</code> trên macOS · <code>draft_content.json</code> trên Windows</span>
+      </label>
+      <input id="file" class="sr-only" type="file" accept=".json,.tmp,application/json">
+    </div>
+
+    <!-- Trạng thái 2: đã đọc được phụ đề -->
+    <div class="state" data-state="ready" hidden>
+      <div class="result-head">
+        <div>
+          <p class="eyebrow eyebrow-muted" id="file-name">draft_info.json</p>
+          <p class="result-stats" id="stats">0 dòng phụ đề</p>
+        </div>
+        <button class="btn btn-ghost" type="button" data-action="reset">Chọn file khác</button>
       </div>
-      <p class="fineprint">Trang được khoá bằng Content-Security-Policy <code>connect-src 'none'</code>: trình duyệt tự chặn mọi kết nối ra ngoài từ trang này, kể cả khi ai đó cố chèn thêm code.</p>
-    </div>
-  </section>
 
-  <section id="hoi-dap" class="wrap section">
-    <p class="eyebrow">Hỏi đáp</p>
-    <h2>Gặp lỗi thì làm sao?</h2>
-    <div class="faq">
-      <details>
-        <summary>Báo “không tìm thấy phụ đề”?</summary>
-        <p>Thường do project chưa có phụ đề hoặc bạn chưa lưu sau khi tạo. Bấm lưu trong CapCut rồi chọn lại file. Ở một số bản CapCut mới, nếu <code>draft_content.json</code> vẫn trống, hãy thử <code>draft_info.json</code> hoặc <code>template-2.tmp</code> trong cùng thư mục.</p>
-      </details>
-      <details>
-        <summary>Báo “file đã bị mã hoá”?</summary>
-        <p>Một số phiên bản CapCut mới (và bản Trung Quốc 剪映) lưu file project dưới dạng mã hoá, nên không công cụ nào đọc trực tiếp được. Lúc này bạn nên dùng tính năng xuất phụ đề có sẵn trong CapCut, nếu bản của bạn có.</p>
-      </details>
-      <details>
-        <summary>Công cụ lấy những chữ nào?</summary>
-        <p>Nếu project có phụ đề tự động (Auto captions), công cụ chỉ lấy phụ đề và bỏ qua tiêu đề, chữ trang trí. Nếu không có, công cụ lấy mọi lớp chữ theo thứ tự thời gian.</p>
-      </details>
-      <details>
-        <summary>Trang có lưu file của tôi không?</summary>
-        <p>Không. Nội dung chỉ nằm trong bộ nhớ của tab đang mở. Đóng tab hoặc bấm “Chọn file khác” là mất sạch.</p>
-      </details>
+      <div class="controls">
+        <div class="seg" role="radiogroup" aria-label="Định dạng xuất">
+          <button type="button" role="radio" aria-checked="true" data-format="srt">SRT</button>
+          <button type="button" role="radio" aria-checked="false" data-format="txt">TXT</button>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="upper">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span>IN HOA</span>
+        </label>
+      </div>
+
+      <pre class="preview" id="preview" tabindex="0" aria-label="Xem trước nội dung xuất"></pre>
+      <p class="preview-note" id="format-note">SRT có mốc thời gian, dùng để gắn phụ đề vào video hoặc YouTube.</p>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-action="download">Tải file .srt</button>
+        <button class="btn btn-outline" type="button" data-action="copy">Copy nội dung</button>
+      </div>
     </div>
+
+    <!-- Trạng thái 3: lỗi -->
+    <div class="state" data-state="error" hidden>
+      <div class="error" role="alert">
+        <p class="error-title" id="error-title">Không đọc được file</p>
+        <p class="error-body" id="error-body"></p>
+        <a class="error-more" href="/hoi-dap#hoi-dap">Xem thêm cách sửa →</a>
+      </div>
+      <button class="btn btn-outline" type="button" data-action="reset">Thử file khác</button>
+    </div>
+
+    <p class="sr-only" aria-live="polite" id="live"></p>
   </section>
 </main>
 

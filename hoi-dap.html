@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hỏi đáp · CapCut → SRT</title>
+<meta name="description" content="Vì sao CapCut → SRT an toàn, và cách sửa khi không đọc được file project.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="nav wrap">
+  <a class="brand" href="/" aria-label="CapCut sang SRT, trang chủ">
+    <span class="brand-mark" aria-hidden="true">.srt</span>
+    <span>CapCut → SRT</span>
+  </a>
+  <nav class="nav-links" aria-label="Điều hướng">
+    <a href="/">← Về công cụ</a>
+  </nav>
+</header>
+
+<main>
+  <section id="an-toan" class="dark">
+    <div class="wrap section">
+      <p class="eyebrow eyebrow-dark">Vì sao an toàn</p>
+      <h2><span class="big-num">0 byte</span> file của bạn được gửi đi.</h2>
+      <div class="cards">
+        <article class="card"><h3>Không upload</h3><p>File được đọc bằng JavaScript ngay trong trình duyệt. Không có server nào nhận file của bạn.</p></article>
+        <article class="card"><h3>Không tracking</h3><p>Không analytics, không pixel quảng cáo, không cookie. Chữ cũng được tải từ chính trang này.</p></article>
+        <article class="card"><h3>Chạy cả khi offline</h3><p>Mở trang xong, bạn có thể ngắt mạng rồi mới chọn file. Công cụ vẫn chạy bình thường.</p></article>
+      </div>
+      <p class="fineprint">Trang được khoá bằng Content-Security-Policy <code>connect-src 'none'</code>: trình duyệt tự chặn mọi kết nối ra ngoài từ trang này, kể cả khi ai đó cố chèn thêm code.</p>
+    </div>
+  </section>
+
+  <section id="hoi-dap" class="wrap section">
+    <p class="eyebrow">Hỏi đáp</p>
+    <h2>Gặp lỗi thì làm sao?</h2>
+    <div class="faq">
+      <details>
+        <summary>Báo “không tìm thấy phụ đề”?</summary>
+        <p>Thường do project chưa có phụ đề hoặc bạn chưa lưu sau khi tạo. Bấm lưu trong CapCut rồi chọn lại file. Ở một số bản CapCut mới, nếu file vẫn trống, hãy thử <code>draft_info.json</code>, <code>draft_content.json</code> hoặc <code>template-2.tmp</code> trong cùng thư mục.</p>
+      </details>
+      <details>
+        <summary>Báo “file đã bị mã hoá”?</summary>
+        <p>Một số phiên bản CapCut mới (và bản Trung Quốc 剪映) lưu file project dưới dạng mã hoá, nên không công cụ nào đọc trực tiếp được. Lúc này bạn nên dùng tính năng xuất phụ đề có sẵn trong CapCut, nếu bản của bạn có.</p>
+      </details>
+      <details>
+        <summary>Sao trang không tự mở Finder / File Explorer?</summary>
+        <p>Trình duyệt không cho trang web mở thư mục trên máy bạn, vì lý do bảo mật. Nút “Copy đường dẫn &amp; chọn file” copy sẵn đường dẫn rồi mở hộp chọn file. Trên macOS bấm <kbd>⌘</kbd><kbd>⇧</kbd><kbd>G</kbd> → <kbd>⌘</kbd><kbd>V</kbd> → <kbd>Enter</kbd>, trên Windows bấm <kbd>Ctrl</kbd><kbd>V</kbd> → <kbd>Enter</kbd> là tới thư mục project.</p>
+      </details>
+      <details>
+        <summary>Công cụ lấy những chữ nào?</summary>
+        <p>Nếu project có phụ đề tự động (Auto captions), công cụ chỉ lấy phụ đề và bỏ qua tiêu đề, chữ trang trí. Nếu không có, công cụ lấy mọi lớp chữ theo thứ tự thời gian.</p>
+      </details>
+      <details>
+        <summary>Trang có lưu file của tôi không?</summary>
+        <p>Không. Nội dung chỉ nằm trong bộ nhớ của tab đang mở. Đóng tab hoặc bấm “Chọn file khác” là mất sạch.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <p>Làm bởi <a href="https://nora-productdesign.vercel.app" rel="noopener noreferrer">Nora · Designer who nerds out</a></p>
+  <p class="muted">Công cụ độc lập, không liên kết với CapCut hay ByteDance.</p>
+</footer>
+</body>
+</html>

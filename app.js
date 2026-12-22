@@ -57,7 +57,7 @@
     const draft = findDraft(json);
     if (!draft) {
       throw new ParseError('Đây không phải file project CapCut',
-        'Hãy chọn draft_content.json (Windows) hoặc draft_info.json (macOS) trong thư mục project. Xem hướng dẫn ở bên dưới.');
+        'Hãy chọn draft_info.json (macOS) hoặc draft_content.json (Windows) trong thư mục project, theo 3 bước ở bên trái.');
     }
 
     const texts = new Map();
@@ -174,7 +174,7 @@
     input.focus({ preventScroll: true });
   }
 
-  async function copyText(text, btn) {
+  async function writeClipboard(text) {
     let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch {
       const ta = document.createElement('textarea');
@@ -183,6 +183,11 @@
       try { ok = document.execCommand('copy'); } catch { ok = false; }
       ta.remove();
     }
+    return ok;
+  }
+
+  async function copyText(text, btn) {
+    const ok = await writeClipboard(text);
     const label = btn.textContent;
     btn.textContent = ok ? 'Đã copy ✓' : 'Không copy được';
     announce(ok ? 'Đã copy vào clipboard' : 'Không copy được');
@@ -221,7 +226,21 @@
     $('[data-action="copy"]').addEventListener('click', e => copyText(output(), e.currentTarget));
     $$('.seg button').forEach(b => b.addEventListener('click', () => { state.format = b.dataset.format; render(); }));
     $('#upper').addEventListener('change', e => { state.upper = e.target.checked; render(); });
-    $$('[data-copy]').forEach(b => b.addEventListener('click', () => copyText($('#' + b.dataset.copy).textContent, b)));
+    // Copy the project folder path, then open the file picker so the user can paste it there
+    // (⌘⇧G on macOS, the file-name box on Windows). Browsers can't open a local folder directly.
+    $$('[data-pick]').forEach(b => b.addEventListener('click', async () => {
+      const ok = await writeClipboard($('#' + b.dataset.pick).textContent);
+      const label = b.textContent;
+      b.textContent = ok ? 'Đã copy ✓ Dán vào hộp chọn file' : 'Không copy được, hãy copy tay';
+      announce(ok ? 'Đã copy đường dẫn. Dán vào hộp chọn file.' : 'Không copy được đường dẫn');
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.textContent = label; }, 4000);
+      if (ok) {
+        const input = $('#file');
+        input.value = ''; // so picking the same file again still fires "change"
+        input.click();
+      }
+    }));
 
     // OS tabs
     const tabs = $$('[role="tab"]');
@@ -241,8 +260,9 @@
         select(next); next.focus();
       });
     });
-    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-    if (/mac/i.test(plat)) select($('#tab-mac'));
+    // macOS is the default; switch to Windows only when the machine says so.
+    const plat = [navigator.userAgentData && navigator.userAgentData.platform, navigator.platform, navigator.userAgent].join(' ');
+    if (!/mac|iphone|ipad/i.test(plat) && /win/i.test(plat)) select($('#tab-win'));
   }
 
   // Expose the pure functions for tests only.
